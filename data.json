@@ -1,18 +1,3 @@
 {
-    "tasks": [
-        {
-            "id": 1,
-            "description": "Hello",
-            "status": "todo",
-            "createdAt": "2026-12-13T02:00:36.373862+00:00",
-            "updatedAt": "2026-12-13T02:00:36.373862+00:00"
-        },
-        {
-            "id": 2,
-            "description": "Hey",
-            "status": "todo",
-            "createdAt": "2026-12-13T02:00:42.929451+00:00",
-            "updatedAt": "2026-12-13T02:00:42.929451+00:00"
-        }
-    ]
+    "tasks": []
 }

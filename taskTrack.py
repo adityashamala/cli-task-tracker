@@ -24,7 +24,15 @@ def add(args):
     print("Added")
 
 def dele(args):
-    pass
+    with open("data.json","r") as f:
+        data=json.load(f)
+    tasks=data["tasks"]
+    #note
+    index=next(i for i,d in enumerate(tasks) if d.get("id")==int(args.id))
+    tasks.pop(index)
+
+    with open("data.json","w") as f:
+        json.dump(data,f,indent=4)
 def update(args):
     pass
 
