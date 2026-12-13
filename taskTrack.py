@@ -34,7 +34,18 @@ def dele(args):
     with open("data.json","w") as f:
         json.dump(data,f,indent=4)
 def update(args):
-    pass
+    with open("data.json","r") as f:
+        data=json.load(f)
+    tasks=data["tasks"]
+
+    index = next(i for i,d in enumerate(tasks) if d.get("id")==int(args.id))
+    tasks[index]["description"]=args.description
+
+    tasks[index]["updatedAt"]=datetime.now(timezone.utc).isoformat()
+
+    with open("data.json","w") as f:
+        json.dump(data,f,indent=4)
+    
 
 def main():
     #ARGS
@@ -54,6 +65,7 @@ def main():
     #UPDATE
     up_parser=subparsers.add_parser("update")
     up_parser.add_argument("id")
+    up_parser.add_argument("description")
     up_parser.set_defaults(func=update)
 
 
