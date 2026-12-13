@@ -1,7 +1,28 @@
 import argparse
 import json
+from datetime import datetime,timezone
 def add(args):
-    pass
+    with open("data.json","r") as f:
+        data=json.load(f)
+    tasks=data["tasks"]
+
+    task_id=max((task["id"] for task in tasks),default=0)+1
+    task_desc = args.description
+    now = datetime.now(timezone.utc).isoformat()
+
+    task={
+        "id":task_id,
+        "description":task_desc,
+        "status":"todo",
+        "createdAt":now,
+        "updatedAt":now
+    }
+    tasks.append(task)
+
+    with open("data.json","w") as f:
+        json.dump(data,f,indent=4)
+    print("Added")
+
 def dele(args):
     pass
 def update(args):
@@ -14,7 +35,7 @@ def main():
 
     #ADD
     add_parser=subparsers.add_parser("add")
-    add_parser.add_argument("desc")
+    add_parser.add_argument("description")
     add_parser.set_defaults(func=add)
 
     #DELETE
@@ -31,3 +52,6 @@ def main():
 
     args=parser.parse_args()
     args.func(args)
+
+if __name__=="__main__":
+    main()
