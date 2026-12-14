@@ -57,6 +57,19 @@ def mark_prog(args):
     with open("data.json","w") as f:
         json.dump(data,f,indent=4)
 
+def mark_done(args):
+    with open("data.json","r") as f:
+        data=json.load(f)
+
+
+    tasks=data["tasks"]
+    index=next(i for i,d in enumerate(tasks) if d.get("id")==int(args.id))
+    tasks[index]["status"]="done"
+    tasks[index]["updatedAt"]=datetime.now(timezone.utc).isoformat()
+
+    with open("data.json","w") as f:
+        json.dump(data,f,indent=4)
+
     
 
 def main():
@@ -84,6 +97,11 @@ def main():
     prog_parser=subparsers.add_parser("mark-in-progress")
     prog_parser.add_argument("id")
     prog_parser.set_defaults(func=mark_prog)
+
+    #MARK DONE
+    done_parser=subparsers.add_parser("mark-done")
+    done_parser.add_argument("id")
+    done_parser.set_defaults(func=mark_done)
 
 
     args=parser.parse_args()
