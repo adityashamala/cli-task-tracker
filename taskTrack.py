@@ -1,6 +1,8 @@
 import argparse
 import json
 from datetime import datetime,timezone
+from tabulate import tabulate
+
 def add(args):
     with open("data.json","r") as f:
         data=json.load(f)
@@ -70,6 +72,14 @@ def mark_done(args):
     with open("data.json","w") as f:
         json.dump(data,f,indent=4)
 
+def lis(args):
+    with open("data.json","r") as f:
+        data = json.load(f)
+    tasks=data["tasks"]
+    rows = [[task["id"],task["description"],task["status"],task["createdAt"],task["updatedAt"]] for task in tasks]
+
+    print(tabulate(rows,headers=["ID","TASK","STATUS","CREATED AT","UPDATED AT"],tablefmt="grid"))
+    # print(tabulate([tasks.values()],headers=["ID","TASK","STATUS","CREATED AT","UPDATED AT"],tablefmt="grid"))
     
 
 def main():
@@ -103,6 +113,9 @@ def main():
     done_parser.add_argument("id")
     done_parser.set_defaults(func=mark_done)
 
+    #PRINT LIST
+    list_parser=subparsers.add_parser("list")
+    list_parser.set_defaults(func = lis)
 
     args=parser.parse_args()
     args.func(args)
